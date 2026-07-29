@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+<head>
+    <title>Proyectos</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+    <h1 class="text-center mb-4">Proyectos de Investigación</h1>
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 shadow">
+                <div class="card-body">
+                    <h4 class="card-title">IA para Diagnóstico Médico</h4>
+                    <h6 class="text-muted">2024-2025</h6>
+                    <p class="card-text">Desarrollo de algoritmos de inteligencia artificial para el diagnóstico temprano de enfermedades.</p>
+                    <div class="progress mb-3">
+                        <div class="progress-bar" style="width: 75%">75%</div>
+                    </div>
+                    <span class="badge bg-success">En progreso</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 shadow">
+                <div class="card-body">
+                    <h4 class="card-title">Materiales Nanoestructurados</h4>
+                    <h6 class="text-muted">2023-2024</h6>
+                    <p class="card-text">Investigación en nuevos materiales para aplicaciones en energías renovables.</p>
+                    <div class="progress mb-3">
+                        <div class="progress-bar bg-success" style="width: 100%">100%</div>
+                    </div>
+                    <span class="badge bg-secondary">Completado</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

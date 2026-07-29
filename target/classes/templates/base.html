@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title th:text="${titulo} != null ? ${titulo} + ' | LARSE' : 'LARSE'"></title>
+
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+<header th:replace="fragments/header :: header"></header>
+
+<main class="flex-grow-1 py-0" layout:fragment="content"></main>
+
+<footer th:replace="fragments/footer :: main-footer"></footer>
+
+<button id="backToTop" class="btn btn-primary rounded-circle shadow-lg"
+        style="position: fixed; bottom: 20px; right: 20px; width: 50px; height: 50px; display: none; z-index: 1000;">
+    <i class="bi bi-arrow-up"></i>
+</button>
+
+<!-- Scripts al final -->
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+<script th:src="@{/js/filtros.js}"></script>
+</body>
+</html>

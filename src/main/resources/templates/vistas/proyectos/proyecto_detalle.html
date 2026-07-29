@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+
+<section layout:fragment="content">
+
+    <!-- Encabezado dinámico - RESPONSIVE -->
+    <section class="hero-with-background text-center fade-in-up py-3 py-md-5"
+             th:style="'background-image:url(' + ${proyecto.imagenPrincipal} + '); background-size: cover; background-position: center;'">
+        <div class="container py-3 py-md-5">
+            <h1 class="display-6 display-md-5 fw-bold text-white mb-2 mb-md-3"
+                th:text="${proyecto.titulo}"
+                style="font-size: clamp(1.5rem, 5vw, 3rem); text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">
+            </h1>
+            <h2 class="lead text-white-50 px-2 px-md-0"
+                th:text="${proyecto.descripcionCorta}"
+                style="font-size: clamp(0.95rem, 2.5vw, 1.25rem); text-shadow: 1px 1px 3px rgba(0,0,0,0.5);">
+            </h2>
+        </div>
+    </section>
+
+    <!-- Contenido - RESPONSIVE -->
+    <div class="container py-4 py-md-5 px-3 px-md-4">
+
+        <!-- Descripción - RESPONSIVE -->
+        <div class="mb-4 mb-md-5">
+            <h2 class="fw-bold mb-3 mb-md-4 text-larse" style="font-size: clamp(1.5rem, 4vw, 2rem);">
+                <i class="bi bi-file-text me-2"></i>Descripción del Proyecto
+            </h2>
+            <p class="text-muted"
+               th:text="${proyecto.descripcionLarga}"
+               style="font-size: clamp(0.95rem, 2vw, 1.1rem); text-align: justify; line-height: 1.8;">
+            </p>
+            <div class="alert alert-primary mt-3" role="alert">
+                <strong><i class="bi bi-bullseye me-2"></i>Objetivo:</strong>
+                <span th:text="${proyecto.objetivo}" style="font-size: clamp(0.9rem, 2vw, 1rem);"></span>
+            </div>
+        </div>
+
+        <hr class="my-4 my-md-5">
+
+        <!-- Detalles Técnicos - RESPONSIVE -->
+        <div class="mb-4 mb-md-5">
+            <h3 class="fw-bold mb-3 mb-md-4 text-larse" style="font-size: clamp(1.3rem, 3.5vw, 1.75rem);">
+                <i class="bi bi-gear me-2"></i>Detalles Técnicos
+            </h3>
+
+            <!-- Grid responsive para detalles -->
+            <div class="row g-3 g-md-4">
+
+                <!-- Columna 1 -->
+                <div class="col-12 col-md-6">
+                    <div class="card border-0 shadow-sm rounded-4 h-100 p-3 p-md-4">
+                        <ul class="list-unstyled mb-0" style="font-size: clamp(0.9rem, 2vw, 1rem);">
+                            <li class="mb-3">
+                                <strong><i class="bi bi-tag text-primary me-2"></i>Categoría:</strong>
+                                <span class="badge bg-primary" th:text="${proyecto.categoria}"></span>
+                            </li>
+                            <li class="mb-3">
+                                <strong><i class="bi bi-activity text-success me-2"></i>Estado:</strong>
+                                <span class="badge bg-success" th:text="${proyecto.estado}"></span>
+                            </li>
+                            <li class="mb-3">
+                                <strong><i class="bi bi-graph-up text-info me-2"></i>Porcentaje de avance:</strong>
+                                <span class="badge bg-info" th:text="${proyecto.porcentajeAvance} + '%'"></span>
+                            </li>
+                            <li class="mb-3">
+                                <strong><i class="bi bi-clock text-warning me-2"></i>Duración:</strong>
+                                <span th:text="${proyecto.duracion}"></span>
+                            </li>
+                            <li class="mb-0">
+                                <strong><i class="bi bi-calendar text-secondary me-2"></i>Fecha de publicación:</strong>
+                                <span th:text="${proyecto.fechaPublicacion}"></span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Columna 2 -->
+                <div class="col-12 col-md-6">
+                    <div class="card border-0 shadow-sm rounded-4 h-100 p-3 p-md-4">
+                        <div class="mb-3">
+                            <strong class="d-block mb-2" style="font-size: clamp(0.95rem, 2vw, 1.05rem);">
+                                <i class="bi bi-file-pdf text-danger me-2"></i>Documento PDF:
+                            </strong>
+                            <span th:if="${proyecto.pdfUrl != null}">
+                                <a th:href="@{${proyecto.pdfUrl}}"
+                                   target="_blank"
+                                   class="btn btn-outline-danger btn-sm rounded-pill">
+                                    <i class="bi bi-download me-1"></i>Ver documento
+                                </a>
+                            </span>
+                            <span th:if="${proyecto.pdfUrl == null}" class="text-muted">
+                                <i class="bi bi-x-circle me-1"></i>No disponible
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Tecnologías - RESPONSIVE -->
+            <div class="card border-0 shadow-sm rounded-4 mt-3 mt-md-4 p-3 p-md-4">
+                <h5 class="fw-bold mb-3" style="font-size: clamp(1rem, 2.5vw, 1.25rem);">
+                    <i class="bi bi-cpu text-primary me-2"></i>Tecnologías
+                </h5>
+                <div class="d-flex flex-wrap gap-2">
+                    <span th:each="tec : ${tecnologias}"
+                          class="badge bg-primary px-3 py-2"
+                          style="font-size: clamp(0.8rem, 2vw, 0.9rem);"
+                          th:text="${tec}">
+                    </span>
+                </div>
+            </div>
+
+            <!-- Equipo - RESPONSIVE -->
+            <div class="card border-0 shadow-sm rounded-4 mt-3 mt-md-4 p-3 p-md-4">
+                <h5 class="fw-bold mb-3" style="font-size: clamp(1rem, 2.5vw, 1.25rem);">
+                    <i class="bi bi-people text-success me-2"></i>Equipo
+                </h5>
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-2">
+                    <div class="col" th:each="miembro : ${equipo}">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-person-circle text-success me-2"></i>
+                            <span th:text="${miembro}" style="font-size: clamp(0.85rem, 2vw, 0.95rem);"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Logros - RESPONSIVE -->
+            <div class="card border-0 shadow-sm rounded-4 mt-3 mt-md-4 p-3 p-md-4 bg-light">
+                <h5 class="fw-bold mb-3" style="font-size: clamp(1rem, 2.5vw, 1.25rem);">
+                    <i class="bi bi-trophy text-warning me-2"></i>Logros
+                </h5>
+                <ul class="mb-0" style="font-size: clamp(0.9rem, 2vw, 1rem);">
+                    <li th:each="logro : ${logros}"
+                        th:text="${logro}"
+                        class="mb-2">
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Desafíos - RESPONSIVE -->
+            <div class="card border-0 shadow-sm rounded-4 mt-3 mt-md-4 p-3 p-md-4 bg-light">
+                <h5 class="fw-bold mb-3" style="font-size: clamp(1rem, 2.5vw, 1.25rem);">
+                    <i class="bi bi-exclamation-triangle text-danger me-2"></i>Desafíos
+                </h5>
+                <ul class="mb-0" style="font-size: clamp(0.9rem, 2vw, 1rem);">
+                    <li th:each="desafio : ${desafios}"
+                        th:text="${desafio}"
+                        class="mb-2">
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <hr class="my-4 my-md-5">
+
+        <!-- Galería de imágenes - RESPONSIVE -->
+        <div class="mb-4 mb-md-5">
+            <h3 class="fw-bold mb-3 mb-md-4 text-larse" style="font-size: clamp(1.3rem, 3.5vw, 1.75rem);">
+                <i class="bi bi-images me-2"></i>Imágenes del Proyecto
+            </h3>
+
+            <!-- Grid responsive: 1 columna móvil, 2 tablet, 3 desktop -->
+            <div id="galeria" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3 g-md-4 justify-content-center">
+
+                <div class="col" th:each="img : ${imagenes}" th:if="${img.urlImagen != null}">
+                    <div class="card border-0 shadow-sm rounded-4 p-2 p-md-3 h-100 transition-300">
+                        <div class="position-relative overflow-hidden rounded-4"
+                             style="height: clamp(200px, 40vw, 250px);">
+                            <img th:src="@{${img.urlImagen}}"
+                                 th:alt="${img.altText}"
+                                 class="img-fluid w-100 h-100"
+                                 style="object-fit: cover;">
+                        </div>
+                        <p class="fw-bold mb-0 text-center mt-2 mt-md-3"
+                           th:text="${img.caption}"
+                           style="font-size: clamp(0.85rem, 2vw, 0.95rem);">
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Botón regresar - RESPONSIVE -->
+        <div class="text-center mt-4 mt-md-5">
+            <a href="/proyectos" class="btn btn-primary btn-lg rounded-pill px-4 px-md-5 shadow">
+                <i class="bi bi-arrow-left me-2"></i>Regresar a Proyectos
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+</html>

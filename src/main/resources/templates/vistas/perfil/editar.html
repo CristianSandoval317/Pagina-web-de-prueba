@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Perfil | LARSE</title>
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+<div th:replace="fragments/header :: header"></div>
+
+<div class="container py-4" style="max-width: 900px;">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>Mi perfil</h3>
+        <a href="javascript:history.back()" class="btn btn-outline-secondary btn-sm">Volver</a>
+    </div>
+
+    <!-- Alertas -->
+    <div th:if="${mensaje}" class="alert alert-success alert-dismissible fade show" role="alert">
+        <span th:text="${mensaje}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    <div th:if="${tienePendiente}" class="alert alert-warning" role="alert">
+        <i class="bi bi-clock me-2"></i>Tienes cambios en revisión. El administrador los aprobará pronto.
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form th:action="@{/perfil/borrador}" method="post" id="formPerfil">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Nombres *</label>
+                        <input name="nombres" class="form-control" required
+                               th:value="${usuario.nombres}">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Apellido paterno *</label>
+                        <input name="apPaterno" class="form-control" required
+                               th:value="${usuario.apPaterno}">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Apellido materno</label>
+                        <input name="apMaterno" class="form-control"
+                               th:value="${usuario.apMaterno}">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Teléfono</label>
+                        <input name="telefono" class="form-control"
+                               th:value="${usuario.telefono}">
+                    </div>
+                    <div class="col-md-12">
+                        <label class="form-label">Formación</label>
+                        <input name="formacion" class="form-control"
+                               placeholder="Ej. PhD en ..."
+                               th:value="${usuario.formacion}">
+                    </div>
+                    <div class="col-md-12">
+                        <label class="form-label">Biografía</label>
+                        <textarea name="biografia" class="form-control" rows="4"
+                                  th:text="${usuario.biografia}"></textarea>
+                    </div>
+                    <div class="col-md-12">
+                        <label class="form-label">Especialidades</label>
+                        <input name="especialidades" class="form-control"
+                               placeholder="Separadas por comas"
+                               th:value="${usuario.especialidades}">
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2 mt-4">
+                    <!-- Guardar borrador -->
+                    <button type="submit" class="btn btn-outline-secondary">
+                        Guardar borrador
+                    </button>
+                    <!-- Enviar a revisión (cambia el action del form) -->
+                    <button type="button" class="btn btn-primary"
+                            th:disabled="${tienePendiente}"
+                            onclick="document.getElementById('formPerfil').action='/perfil/revision';
+                                     document.getElementById('formPerfil').submit();">
+                        Enviar a revisión
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+<script src="/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

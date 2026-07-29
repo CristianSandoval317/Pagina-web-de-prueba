@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mis Proyectos | LARSE</title>
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+<div th:replace="fragments/header :: header"></div>
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>Mis proyectos</h3>
+        <a th:if="${rol == 'INVESTIGADOR'}" href="/proyectos/nuevo" class="btn btn-primary btn-sm">+ Nuevo proyecto</a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <!-- Sin proyectos -->
+            <div th:if="${#lists.isEmpty(proyectos)}" class="text-center text-muted py-4">
+                <p>No tienes proyectos aún.</p>
+                <a th:if="${rol == 'INVESTIGADOR'}" href="/proyectos/nuevo" class="btn btn-primary btn-sm">Crear primer proyecto</a>
+            </div>
+
+            <div class="list-group" th:unless="${#lists.isEmpty(proyectos)}">
+                <div th:each="p : ${proyectos}"
+                     class="list-group-item d-flex align-items-center justify-content-between">
+                    <div>
+                        <strong th:text="${p.titulo}">Título</strong>
+                        <div class="small text-muted"
+                             th:text="${p.fechaActualizacion != null ? 'Actualizado: ' + #temporals.format(p.fechaActualizacion, 'dd/MM/yyyy HH:mm') : 'Sin actualización'}">
+                        </div>
+                    </div>
+
+                    <!-- Acciones INVESTIGADOR -->
+                    <div th:if="${rol == 'INVESTIGADOR'}" class="d-flex align-items-center gap-2">
+
+                        <!-- Badge estado aprobación -->
+                        <span th:switch="${p.estadoAprobacion}">
+                            <span th:case="'BORRADOR'" class="badge bg-secondary">BORRADOR</span>
+                            <span th:case="'PENDIENTE'" class="badge bg-warning text-dark">PENDIENTE</span>
+                            <span th:case="'APROBADO'" class="badge bg-success">APROBADO</span>
+                            <span th:case="'RECHAZADO'" class="badge bg-danger">RECHAZADO</span>
+                        </span>
+
+                        <!-- Editar (BORRADOR o RECHAZADO) -->
+                        <a th:if="${p.estadoAprobacion == 'BORRADOR' or p.estadoAprobacion == 'RECHAZADO'}"
+                           th:href="@{/proyectos/editar/{id}(id=${p.id})}"
+                           class="btn btn-sm btn-outline-primary">Editar</a>
+
+                        <!-- Enviar a revisión (solo BORRADOR) -->
+                        <form th:if="${p.estadoAprobacion == 'BORRADOR'}"
+                              th:action="@{/proyectos/enviar/{id}(id=${p.id})}" method="post">
+                            <button type="submit" class="btn btn-sm btn-primary">Enviar a revisión</button>
+                        </form>
+
+                        <!-- En revisión (PENDIENTE, deshabilitado) -->
+                        <button th:if="${p.estadoAprobacion == 'PENDIENTE'}"
+                                class="btn btn-sm btn-outline-secondary" disabled>En revisión</button>
+
+                        <!-- Ver público (APROBADO) -->
+                        <a th:if="${p.estadoAprobacion == 'APROBADO'}"
+                           th:href="@{/proyectos/detalle/{id}(id=${p.id})}"
+                           class="btn btn-sm btn-outline-success">Ver público</a>
+
+                        <!-- Eliminar -->
+                        <form th:action="@{/proyectos/eliminar/{id}(id=${p.id})}" method="post"
+                              onsubmit="return confirm('¿Eliminar este proyecto?')">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                        </form>
+                    </div>
+
+                    <!-- Acciones ESTUDIANTE -->
+                    <div th:if="${rol == 'ESTUDIANTE'}" class="d-flex align-items-center gap-2">
+                        <span class="badge bg-info text-dark">COLABORADOR</span>
+                        <a th:href="@{/proyectos/detalle/{id}(id=${p.id})}"
+                           class="btn btn-sm btn-outline-primary">Ver detalle</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+<script src="/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

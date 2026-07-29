@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+<head>
+    <title th:fragment="title">Inicio</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+
+    <!-- Modal de Bienvenida - Responsive -->
+    <div class="modal fade" id="welcomeModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content rounded-4 shadow-lg">
+
+                <div class="modal-header bg-larse">
+                    <h5 class="modal-title text-white ">
+                        <i class="bi bi-stars me-2"></i>¡Bienvenido al LARSE!
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white"
+                            data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body text-center py-3 py-md-4">
+                    <div class="mb-3">
+                        <i class="bi bi-robot text-larse"
+                           style="font-size: clamp(2rem, 8vw, 4rem);"></i>
+                    </div>
+
+                    <h4 class="fw-bold mb-3"
+                        style="font-size: clamp(1.1rem, 4vw, 1.5rem);">
+                        Laboratorio de Automatización, Robótica y Sistemas Energéticos
+                    </h4>
+
+                    <p class="text-muted mb-3"
+                       style="font-size: clamp(0.9rem, 3vw, 1rem);">
+                        Esta página fue desarrollada con el apoyo del proyecto PAPIME PE108325
+                        "Elementos Didácticos para aplicar la Automatización a Sistemas Energéticos
+                        y de Manufactura".
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section - Responsive -->
+    <section class="hero-with-background text-center py-3 py-md-5">
+        <div class="container py-2 py-md-5">
+            <!-- Título responsive: display-5 en móvil, display-2 en desktop -->
+            <h1 class="display-5 display-md-4 display-lg-2 fw-bolder mb-3 mb-md-4 text-white animate-fade-in-up"
+                style="animation-delay: 0.3s; line-height: 1.2;">
+                Laboratorio de Automatización, Robótica y Sistemas Energéticos
+            </h1>
+        </div>
+    </section>
+
+    <!-- Sección Misión, Visión, Valores - Responsive -->
+    <section class="py-4 py-md-5 bg-light" id="mision-vision">
+        <div class="container">
+            <h2 class="text-center mb-4 mb-md-5 fw-bold text-primary">Nuestros Pilares</h2>
+            <!-- row-cols-1 en móvil, row-cols-md-2 en tablet, row-cols-lg-3 en desktop -->
+            <div class="row text-center g-3 g-md-4">
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card p-3 p-md-4 shadow-hover h-100 border-0 rounded-4 transition-300 fade-in-up"
+                         style="animation-delay: 0.2s;">
+                        <div class="mb-3 text-primary">
+                            <i class="bi bi-bullseye display-5"></i>
+                        </div>
+                        <h4 class="card-title fw-bold mt-2">Misión</h4>
+                        <p class="card-text text-muted">
+                            Fomentar un entorno de investigación colaborativa e interdisciplinaria que utilice la robótica y la automatización como herramientas esenciales para abordar y resolver los desafíos actuales.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card p-3 p-md-4 shadow-hover h-100 border-0 rounded-4 transition-300 fade-in-up"
+                         style="animation-delay: 0.4s;">
+                        <div class="mb-3 text-primary">
+                            <i class="bi bi-lightbulb display-5"></i>
+                        </div>
+                        <h4 class="card-title fw-bold mt-2">Visión</h4>
+                        <p class="card-text text-muted">
+                            Consolidarnos como referentes en la formación de estudiantes con sólidas capacidades multidisciplinarias y una alta orientación a la resolución de problemas.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card p-3 p-md-4 shadow-hover h-100 border-0 rounded-4 transition-300 fade-in-up"
+                         style="animation-delay: 0.6s;">
+                        <div class="mb-3 text-primary">
+                            <i class="bi bi-people display-5"></i>
+                        </div>
+                        <h4 class="card-title fw-bold mt-2">Valores</h4>
+                        <p class="card-text text-muted">
+                            Ética, colaboración, innovación, excelencia académica y compromiso social.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Impacto y Resultados - Responsive -->
+    <section class="py-4 py-md-5 bg-white">
+        <div class="container">
+            <h2 class="text-center mb-4 mb-md-5 fw-bold text-dark">Impacto y Resultados</h2>
+
+            <!-- Imagen arriba en móvil, izquierda en desktop -->
+            <div class="row align-items-center g-3 g-md-4">
+
+                <div class="col-12 col-lg-6 mb-3 mb-lg-0 fade-in-up">
+                    <img src="/images/Pagina/laboratorio_stats.jpg"
+                         alt="Diagrama de Investigación y Automatización"
+                         class="img-fluid rounded-4 shadow-lg border border-3 border-larse"
+                         style="max-height: 400px; object-fit: cover;">
+                </div>
+
+                <!-- Texto: abajo en móvil, derecha en desktop -->
+                <div class="col-12 col-lg-6 fade-in-up" style="animation-delay: 0.2s;">
+
+                    <h3 class="fw-bold mb-3 mb-md-4 text-primary">Nuestro Laboratorio</h3>
+
+                    <p class="lead text-muted mb-3 mb-md-4" style="text-align: justify; font-size: clamp(0.95rem, 2vw, 1.1rem);">
+                        La forma de trabajo del LARSE es adaptable y flexible.
+                        La unidad básica son los Equipos de Aprendizaje (EDA) que son nombrados de acuerdo
+                        a la disciplina a la que pertenezca el proyecto que se esté desarrollando:
+                        <br>- Robótica I
+                        <br>- Robótica II
+                        <br>- Control I
+                        <br>- Automatización I
+                        <br>- Automatización II
+                        <br>- Sistemas Energéticos I
+                        <br>
+                        Cada uno de estos EDA está a cargo de un Director (D) quien es responsable del proyecto
+                        y coordina las actividades de un grupo de máximo 3 estudiantes de licenciatura.
+                        A su vez, el Subdirector General (sDG) y el Secretario General (sG) coordinan a los directores,
+                        además de llevar a cabo otras actividades que están orientadas al correcto desempeño del LARSE.
+                        Finalmente, el Director General (DG) es un académico que funge como el máximo responsable del laboratorio.
+                    </p>
+
+                    <!-- Tarjetas de datos - 2 columnas siempre -->
+                    <div class="row row-cols-2 g-2 g-md-3">
+
+                        <div class="col">
+                            <div class="p-2 p-md-3 bg-light rounded-3 text-center border-start border-5 border-secondary">
+                                <span class="d-block display-6 fw-bold text-secondary">90%</span>
+                                <span class="small text-muted">Tasa de Éxito</span>
+                            </div>
+                        </div>
+
+                        <div class="col">
+                            <div class="p-2 p-md-3 bg-light rounded-3 text-center border-start border-5 border-larse">
+                                <span class="d-block display-6 fw-bold text-larse">+10</span>
+                                <span class="small text-muted">Proyectos Terminados</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final - Responsive -->
+    <section class="py-4 py-md-5">
+        <div class="container text-center">
+            <h2 class="fw-bold mb-3 mb-md-4 text-dark">Descubre nuestro impacto</h2>
+            <p class="lead text-muted mb-4 mb-md-5">Conoce los proyectos en los que estamos trabajando actualmente.</p>
+            <a th:href="@{/proyectos}" class="btn btn-primary btn-lg rounded-pill px-4 px-md-5 fw-bold shadow">
+                Ver Todos los Proyectos <i class="bi bi-arrow-right-circle-fill ms-2"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Script para mostrar el modal cada vez que se carga la página -->
+    <script th:inline="javascript">
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mostrar el modal automáticamente
+            const welcomeModal = new bootstrap.Modal(document.getElementById('welcomeModal'));
+            welcomeModal.show();
+        });
+    </script>
+
+</div>
+
+</body>
+</html>

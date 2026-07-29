@@ -1,0 +1,73 @@
+<!-- Este codigo ya no es necesario-->
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+
+<head>
+    <title th:fragment="title" th:text="${evento.titulo}">Evento</title>
+</head>
+
+<body>
+
+<div layout:fragment="content">
+
+    <section class="py-5 bg-white">
+        <div class="container">
+
+            <!-- Botón regresar -->
+            <a th:href="@{/eventos}" class="btn btn-primary rounded-pill px-2">
+                <i class="bi bi-arrow-left"></i> Regresar
+            </a>
+
+            <h1 class="fw-bold text-center mb-4" th:text="${evento.titulo}"></h1>
+
+            <p class="text-center text-muted mb-4">
+                <i class="bi bi-calendar-event"></i>
+                <span th:text="${evento.fechaEventos}"></span>
+            </p>
+
+            <!-- Imagen principal -->
+            <div class="text-center mb-4" th:if="${evento.imagenPrincipal != null}">
+                <img class="img-fluid rounded-4 shadow-lg border border-3"
+                     th:src="@{${evento.imagenPrincipal}}"
+                     alt="Imagen principal"
+                     style="height: 350px; width: 65%; object-fit: cover;">
+            </div>
+            <div class="text-center mb-4" th:if="${evento.imagenPrincipal == null}">
+                <img class="img-fluid rounded-4 shadow-lg border border-3"
+                     src="/images/default-event.png"
+                     alt="Imagen no disponible"
+                     style="height: 350px; width: 65%; object-fit: cover;">
+            </div>
+
+            <!-- Descripción larga -->
+            <p class="lead text-muted mb-md-2" style="text-align: justify;"
+               th:text="${evento.descripcionLarga}">
+            </p>
+
+            <hr class="my-5">
+
+            <!-- Galería automática -->
+            <h3 class="fw-bold mb-3 text-center">Galería de Imágenes</h3>
+
+            <div id="galeria" class="row g-3 mt-3 justify-content-center">
+
+                <div class="col-md-4" th:each="img : ${galeria}" th:if="${img.urlImagen != null}">
+                    <div class="card border-0 shadow-sm rounded-4 p-2">
+                        <img th:src="@{${img.urlImagen}}"
+                             th:alt="${img.descripcion}"
+                             class="img-fluid rounded-4"
+                             style="height: 250px; width: 100%; object-fit: cover;">
+
+                        <p class="fw-bold mb-3 text-center" th:text="${img.descripcion}"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+</body>
+</html>

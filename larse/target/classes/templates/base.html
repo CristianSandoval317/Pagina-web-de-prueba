@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titulo}">Laboratorio</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<!-- Header fijo arriba -->
+<header th:insert="fragments/header :: header"></header>
+
+<!-- Contenido dinámico flexible -->
+<main class="flex-grow-1 container py-4" layout:fragment="content">
+    <!-- Aquí se insertará el contenido de cada página -->
+</main>
+
+<!-- Footer pegado abajo -->
+<footer th:replace="fragments/footer :: main-footer"></footer>
+
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

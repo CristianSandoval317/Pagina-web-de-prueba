@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Investigador | LARSE</title>
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+<div th:replace="fragments/header :: header"></div>
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3>Bienvenido, <span th:text="${usuario.nombres}">Investigador</span></h3>
+        <div class="d-flex gap-2">
+            <a class="btn btn-primary btn-sm" href="/proyectos/nuevo">Nuevo proyecto</a>
+            <a class="btn btn-outline-secondary btn-sm" href="/proyectos/mis">Mis proyectos</a>
+            <form th:action="@{/auth/logout}" method="post">
+                <button type="submit" class="btn btn-outline-danger btn-sm">Salir</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <!-- Estado del perfil -->
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Estado de mi perfil</h6>
+                    <span class="badge bg-success" th:if="${estadoPerfil == 'APROBADO'}">Aprobado</span>
+                    <span class="badge bg-warning text-dark" th:unless="${estadoPerfil == 'APROBADO'}">Pendiente</span>
+                    <div class="mt-2"><a href="/perfil/editar">Editar perfil</a></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mis proyectos -->
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h6 class="mb-3">Mis proyectos</h6>
+                    <div th:if="${#lists.isEmpty(misProyectos)}" class="text-muted">
+                        No tienes proyectos aún. <a href="/proyectos/nuevo">Crea uno</a>.
+                    </div>
+                    <div class="list-group" th:unless="${#lists.isEmpty(misProyectos)}">
+                        <div class="list-group-item d-flex justify-content-between align-items-center"
+                             th:each="p : ${misProyectos}">
+                            <div>
+                                <strong th:text="${p.titulo}">Título</strong>
+                                <div class="small text-muted"
+                                     th:text="'Actualizado: ' + ${p.fechaActualizacion}">fecha</div>
+                            </div>
+                            <div class="d-flex gap-2 align-items-center">
+                                <span th:text="${p.estadoAprobacion}"
+                                      th:classappend="${p.estadoAprobacion == 'APROBADO'} ? 'bg-success' :
+                                                      (${p.estadoAprobacion == 'PENDIENTE'} ? 'bg-warning text-dark' : 'bg-secondary')"
+                                      class="badge">
+                                </span>
+                                <a th:href="@{'/proyectos/editar/' + ${p.idProyecto}}"
+                                   class="btn btn-sm btn-outline-primary"
+                                   th:if="${p.estadoAprobacion == 'BORRADOR'}">Editar</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+<script src="/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

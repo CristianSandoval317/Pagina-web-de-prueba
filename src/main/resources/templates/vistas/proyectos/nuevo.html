@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nuevo Proyecto | LARSE</title>
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+<div th:replace="fragments/header :: header"></div>
+
+<div class="container py-4" style="max-width: 900px;">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>Nuevo proyecto</h3>
+        <a href="/proyectos/mis" class="btn btn-outline-secondary btn-sm">Volver</a>
+    </div>
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form th:action="@{/proyectos/nuevo}" th:object="${proyecto}" method="post">
+
+                <div class="row g-3">
+                    <div class="col-md-8">
+                        <label class="form-label">Título *</label>
+                        <input class="form-control" th:field="*{titulo}" placeholder="Título del proyecto" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Categoría *</label>
+                        <input class="form-control" th:field="*{categoria}" placeholder="Ej. IA, IoT, Biotech" required>
+                    </div>
+                    <div class="col-md-12">
+                        <label class="form-label">Descripción corta</label>
+                        <input class="form-control" th:field="*{descripcionCorta}" maxlength="255">
+                    </div>
+                    <div class="col-md-12">
+                        <label class="form-label">Descripción larga</label>
+                        <textarea class="form-control" th:field="*{descripcionLarga}" rows="5"></textarea>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Objetivo</label>
+                        <textarea class="form-control" th:field="*{objetivo}" rows="3"></textarea>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Tecnologías <small class="text-muted">(JSON: ["Java","Spring"])</small></label>
+                        <input class="form-control" th:field="*{tecnologias}" placeholder='["Java","Spring"]'>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Logros <small class="text-muted">(JSON)</small></label>
+                        <input class="form-control" th:field="*{logros}" placeholder='["Logro 1","Logro 2"]'>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Desafíos <small class="text-muted">(JSON)</small></label>
+                        <input class="form-control" th:field="*{desafios}" placeholder='["Desafío 1"]'>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Duración</label>
+                        <input class="form-control" th:field="*{duracion}" placeholder="Ej. 12 meses">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Estado</label>
+                        <select class="form-select" th:field="*{estado}">
+                            <option th:each="e : ${estados}" th:value="${e}" th:text="${e}"></option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">% Avance</label>
+                        <input type="number" class="form-control" th:field="*{porcentajeAvance}"
+                               min="0" max="100" step="0.01" placeholder="0-100">
+                    </div>
+                    <div class="col-md-12">
+                        <label class="form-label">URL Imagen principal</label>
+                        <input class="form-control" th:field="*{imagenPrincipal}" placeholder="https://...">
+                    </div>
+                    <div class="col-md-12">
+                        <label class="form-label">URL PDF</label>
+                        <input class="form-control" th:field="*{pdfUrl}" placeholder="https://...">
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary">Guardar proyecto</button>
+                    <a href="/proyectos/mis" class="btn btn-outline-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+<script src="/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

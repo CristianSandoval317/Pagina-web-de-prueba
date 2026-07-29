@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+<head>
+    <meta charset="UTF-8">
+    <title>Estudiantes</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+
+    <!-- Modal para detalles del usuario - RESPONSIVE -->
+    <div class="modal fade" id="userDetailsModal" tabindex="-1" aria-labelledby="userDetailsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable modal-fullscreen-md-down">
+            <div class="modal-content">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title fw-bold text-larse" id="userDetailsModalLabel"
+                        style="font-size: clamp(1rem, 3vw, 1.25rem);">
+                        Detalles del Estudiante
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-2 p-md-3">
+                    <div class="row g-3 g-md-4">
+                        <!-- Columna izquierda: Información básica -->
+                        <div class="col-12 col-md-4 text-center">
+                            <div class="mb-3">
+                                <div id="userAvatar"
+                                     class="avatar-circle bg-primary text-white d-flex align-items-center justify-content-center mx-auto"
+                                     style="width: clamp(100px, 20vw, 120px); height: clamp(100px, 20vw, 120px);">
+                                    <i class="bi bi-person-fill" style="font-size: clamp(2rem, 5vw, 2.5rem);"></i>
+                                </div>
+                            </div>
+                            <h4 id="userName" class="text-larse mb-1" style="font-size: clamp(1.1rem, 3vw, 1.5rem);">
+                                Nombre
+                            </h4>
+                            <p id="userFormation" class="text-muted small mb-3" style="font-size: clamp(0.85rem, 2vw, 0.95rem);">
+                                Formación
+                            </p>
+                            <div class="d-grid gap-2">
+                                <a href="#" id="userEmail" class="btn btn-outline-primary btn-sm">
+                                    <i class="bi bi-envelope me-1"></i>Contactar
+                                </a>
+                            </div>
+
+                            <div class="d-grid gap-2 mt-2">
+                                <a href="#"
+                                   id="linkedinBtn"
+                                   class="btn btn-outline-primary btn-sm"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    <i class="bi bi-linkedin me-1"></i>LinkedIn
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Columna derecha: Detalles -->
+                        <div class="col-12 col-md-8">
+                            <!-- Semblanza -->
+                            <div class="mb-3 mb-md-4">
+                                <h6 class="text-larse fw-bold" style="font-size: clamp(0.95rem, 2.5vw, 1.1rem);">
+                                    <i class="bi bi-file-text me-2"></i>Semblanza
+                                </h6>
+                                <p id="userBio" class="text-muted" style="font-size: clamp(0.85rem, 2vw, 0.95rem); text-align: justify;">
+                                    Semblanza no disponible.
+                                </p>
+                            </div>
+                            <!-- Educación -->
+                            <div class="mb-3 mb-md-4">
+                                <h6 class="text-larse fw-bold" style="font-size: clamp(0.95rem, 2.5vw, 1.1rem);">
+                                    <i class="bi bi-mortarboard me-2"></i>Formación Académica
+                                </h6>
+                                <div id="userEducation">
+                                    <p class="text-muted small" style="font-size: clamp(0.85rem, 2vw, 0.95rem);">
+                                        Información no disponible.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Información de contacto -->
+                            <div class="mb-3 mb-md-4">
+                                <h6 class="text-larse fw-bold" style="font-size: clamp(0.95rem, 2.5vw, 1.1rem);">
+                                    <i class="bi bi-envelope-at me-2"></i>Información de Contacto
+                                </h6>
+                                <div class="row">
+                                    <div class="col-12 col-sm-6">
+                                        <small class="text-muted">Email:</small>
+                                        <p id="userContactEmail" class="mb-1 small" style="font-size: clamp(0.85rem, 2vw, 0.95rem);">
+                                            No disponible
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section - RESPONSIVE -->
+    <section class="hero-with-background text-center fade-in-up py-3 py-md-5">
+        <div class="container py-3 py-md-5">
+            <h1 class="display-6 display-md-5 fw-bold text-white mb-2 mb-md-3" style="animation-delay: 0.3s;">
+                Nuestros Estudiantes
+            </h1>
+            <p class="lead text-white-50 px-2 px-md-0" style="animation-delay: 0.3s; font-size: clamp(0.95rem, 2.5vw, 1.1rem);">
+                Alumnos dispuestos a innovar día a día.
+            </p>
+        </div>
+    </section>
+
+    <!-- ===== DIVISOR - RESPONSIVE ===== -->
+    <div class="section-divider my-3 my-md-4">
+        <span class="divider-text px-3" style="font-size: clamp(1rem, 3vw, 1.25rem);">
+            Estudiantes
+        </span>
+    </div>
+
+    <!-- ===== SECCIÓN ESTUDIANTES - RESPONSIVE ===== -->
+    <section class="section py-4 py-md-5 bg-light">
+        <div class="container">
+            <div class="row justify-content-center mb-4 mb-md-5">
+                <div class="col-lg-8 text-center px-2 px-md-3">
+                    <h2 class="section-title text-larse mb-3" style="font-size: clamp(1.5rem, 4vw, 2rem);">
+                        Estudiantes en Formación
+                    </h2>
+                    <p class="lead text-muted" style="font-size: clamp(0.95rem, 2.5vw, 1.1rem);">
+                        El futuro de la investigación científica en nuestras manos
+                    </p>
+                </div>
+            </div>
+
+            <!-- Grid responsive: 1 columna en móvil, 2 en tablet pequeño, 3 en tablet, 4 en desktop -->
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-3 g-md-4 justify-content-center">
+                <div th:if="${#lists.isEmpty(estudiantes)}" class="col-12 text-center text-muted">
+                    <div class="alert alert-info" role="alert">
+                        <i class="bi bi-info-circle me-2"></i>No hay estudiantes registrados.
+                    </div>
+                </div>
+
+                <div th:each="estudiante : ${estudiantes}" class="col fade-in-up">
+                    <div class="card h-100 shadow-sm border-0 text-center rounded-4 transition-300">
+                        <div class="card-body p-2 p-md-3">
+                            <div class="mb-2 mb-md-3">
+                                <div class="avatar-circle bg-secondary text-white mx-auto d-flex align-items-center justify-content-center"
+                                     th:attr="data-user-id=${estudiante.id}"
+                                     style="width: clamp(70px, 12vw, 90px); height: clamp(70px, 12vw, 90px);">
+                                    <i class="bi bi-person-fill" style="font-size: clamp(1.5rem, 4vw, 2rem);"></i>
+                                </div>
+                            </div>
+                            <h5 class="card-title text-larse mb-1"
+                                th:text="${estudiante.nombres} + ' ' + ${estudiante.apPaterno}"
+                                style="font-size: clamp(0.95rem, 2.5vw, 1.1rem);">
+                                Nombre Estudiante
+                            </h5>
+                            <p class="text-muted small mb-2"
+                               th:text="${estudiante.formacion}"
+                               style="font-size: clamp(0.8rem, 2vw, 0.9rem);">
+                                Carrera
+                            </p>
+
+                            <button class="btn btn-outline-primary btn-sm view-details mt-2"
+                                    th:attr="data-user-id=${estudiante.id}"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#userDetailsModal"
+                                    style="font-size: clamp(0.75rem, 2vw, 0.85rem);">
+                                <i class="bi bi-eye me-1"></i>Detalles
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA - RESPONSIVE -->
+            <div class="text-center mt-4 mt-md-5 px-2 px-md-0">
+                <p class="text-muted mb-3" style="font-size: clamp(0.9rem, 2.5vw, 1rem);">
+                    ¿Eres estudiante y te interesa unirte a nuestro equipo?
+                </p>
+                <a href="/contacto" class="btn btn-primary btn-lg rounded-pill px-4 px-md-5 shadow">
+                    <i class="bi bi-envelope me-2"></i>Contáctanos
+                </a>
+            </div>
+        </div>
+    </section>
+    <script th:src="@{/js/modal.js}"></script>
+
+</div>
+</body>
+</html>

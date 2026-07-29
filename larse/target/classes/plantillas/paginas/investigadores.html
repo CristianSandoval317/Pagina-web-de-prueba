@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: content">
+<body>
+<div>
+    <h1 th:text="${titulo}">Investigadores</h1>
+    <p>Conoce a los investigadores que forman parte de nuestro laboratorio.</p>
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Dra. Laura Martínez</h5>
+                    <p class="card-text">Investigadora Senior en Biotecnología</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Dr. Carlos Rodríguez</h5>
+                    <p class="card-text">Investigador en Inteligencia Artificial</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

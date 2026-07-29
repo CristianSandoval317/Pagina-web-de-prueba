@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+<head>
+    <title>Contacto</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+    <h1 class="text-center mb-4">Contacto</h1>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card shadow mb-4">
+                <div class="card-body">
+                    <h4 class="card-title">Información de Contacto</h4>
+                    <p><strong>📍 Dirección:</strong> Av. Universidad 3000, Ciudad Universitaria, CDMX</p>
+                    <p><strong>📞 Teléfono:</strong> +52 (55) 1234-5678</p>
+                    <p><strong>✉️ Email:</strong> contacto@larse.unam.mx</p>
+                    <p><strong>🌐 Website:</strong> www.larse.unam.mx</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h4 class="card-title">Envíanos un Mensaje</h4>
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Nombre</label>
+                            <input type="text" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Mensaje</label>
+                            <textarea class="form-control" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

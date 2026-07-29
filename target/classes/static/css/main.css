@@ -1,0 +1,478 @@
+/* --- NUEVA PALETA DE COLORES OSCURECIDA CON MEJOR CONTRASTE --- */
+:root {
+    --new-dark: #173C4F;            /* Azul oscuro muy profundo */
+    --new-primary: #225878;         /* Azul principal más oscuro */
+    --new-secondary: #457791;       /* Azul medio más profundo */
+    --new-accent: #33A3BF;          /* Cian vibrante y luminoso (tu color de resalte) */
+    --new-light: #D3E8EE;           /* Azul muy claro, casi gris */
+    --new-complementary: #C8B9AD;   /* Tono crema/beige ligeramente más cálido */
+    --transition-speed: 0.3s;
+}
+
+/* Mapeo de Variables: Asegura la compatibilidad con el código existente. */
+:root {
+    --larse-primary: var(--new-primary);
+    --larse-secondary: var(--new-secondary);
+    --larse-accent: var(--new-accent);
+    --larse-dark: var(--new-dark);
+}
+
+
+/* ===== GLOBAL STYLES & LAYOUT ===== */
+body {
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--new-dark); /* Texto principal usa el azul oscuro profundo */
+    background-color: #ffffff;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+}
+
+.d-flex.flex-column.min-vh-100 {
+    min-height: 100vh;
+}
+
+.flex-grow-1 {
+    flex-grow: 1;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    color: var(--larse-dark);
+}
+
+main.container {
+    flex: 1 0 auto;
+    width: 100%;
+}
+
+
+/* ===== BOOTSTRAP OVERRIDES CON NUEVOS COLORES ===== */
+.text-primary {
+    color: var(--larse-primary) !important;
+}
+
+.bg-primary {
+    background-color: var(--larse-primary) !important;
+}
+
+.btn-primary {
+    background-color: var(--larse-primary);
+    border-color: var(--larse-primary);
+    color: white !important; /* Asegurar texto blanco en botones primarios */
+    transition: all var(--transition-speed) ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--larse-accent); /* Resalte Cian Vivo */
+    border-color: var(--larse-accent);
+    box-shadow: 0 4px 12px rgba(39, 173, 193, 0.8); /* Sombra del color de acento */
+}
+
+.text-larse {
+    color: var(--larse-accent) !important; /* Cian Vibrante (tu color de resalte) */
+}
+.text-larse2 {
+    color: rgba(255, 255, 255, 0.92) !important;
+    -webkit-text-stroke: 1.5px rgb(0, 0, 0);
+
+}
+.text-larse3 {
+    color: rgba(255, 255, 255, 0.92) !important;
+    -webkit-text-stroke: 0.5px rgb(0, 0, 0);
+}
+
+/* ===== NAVBAR STYLES ===== */
+.navbar {
+    background: var(--larse-dark);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    padding: 1rem 0;
+    position: relative;
+    z-index: 1030;
+}
+
+/* Asegurar que los enlaces en el navbar oscuro sean blancos */
+.navbar .nav-link,
+.navbar .navbar-brand {
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.hero-with-background {
+    position: relative;
+    background:linear-gradient(rgba(202, 190, 190, 0.27), rgba(85, 85, 85, 0.54)),url('../images/Pagina/fondo.png') no-repeat center center;
+    background-size: cover;
+    padding: 4rem 0;
+    height: 40vh;
+}
+
+.hero-with-background .container {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-with-background h1 {
+    color: white !important; /* Texto blanco asegurado */
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6); /* Sombra más fuerte para resaltar */
+}
+
+.hero-with-background .lead {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); /* Sombra más fuerte */
+    color: rgba(255, 255, 255, 0.95) !important; /* Texto más blanco */
+}
+
+.hero-with-background .btn-light {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-color: rgba(255, 255, 255, 0.95);
+    color: var(--larse-dark); /* Texto del botón con color oscuro para contraste */
+    font-weight: 600;
+    transition: all var(--transition-speed) ease;
+}
+
+.hero-with-background .btn-light:hover {
+    background-color: white;
+    border-color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* ===== HERO SECTION SIMPLIFICADO (Alternativo) ===== */
+.hero-section {
+    background-color: var(--new-light); /* Azul muy claro, pero ahora un poco más intenso */
+    color: var(--new-dark); /* Texto principal */
+    padding: 4rem 0;
+    margin-bottom: 3rem;
+    position: relative;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.hero-section h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: var(--larse-dark);
+    text-align: center;
+}
+
+.hero-section .lead {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+    color: #5a6268; /* Gris más oscuro para contraste */
+    text-align: center;
+}
+
+.hero-section,
+.hero-section *:not(.btn-primary):not(.btn-primary *) {
+    color: var(--new-dark) !important;
+}
+
+.hero-section .btn-primary {
+    color: white !important;
+}
+
+/* ===== FOOTER STYLES MEJORADO ===== */
+.footer {
+    background: var(--larse-dark); /* Azul oscuro muy profundo */
+    color: white; /* Texto blanco asegurado */
+    padding: 3rem 0 1rem;
+    margin-top: auto;
+    position: relative;
+    width: 100%;
+}
+
+.footer * {
+    color: rgba(255, 255, 255, 0.9) !important; /* Texto casi blanco */
+}
+
+.footer h5 {
+    color: var(--larse-accent) !important; /* Acento Cian en títulos */
+}
+
+.footer a:hover {
+    color: var(--larse-accent) !important;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.15); /* Borde un poco más visible */
+    margin-top: 2rem;
+    padding-top: 1rem;
+    text-align: center;
+}
+
+/* ===== CARD STYLES & INTERACTIVIDAD (Misión, Visión, Valores) ===== */
+.card {
+    border: none;
+    border-radius: 1rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); /* Sombra ligeramente más fuerte */
+    transition: all var(--transition-speed) ease;
+    overflow: hidden;
+    position: relative;
+}
+
+.shadow-hover {
+    transition: all var(--transition-speed) ease-in-out;
+}
+
+.shadow-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 1rem 2rem rgba(51, 163, 191, 0.4); /* Sombra con color Cian más intensa */
+}
+
+.shadow-custom {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15) !important; /* Sombra un poco más fuerte */
+}
+
+.transition-300 {
+    transition: all var(--transition-speed) ease-in-out;
+}
+
+/* ===== PROJECT OVERLAY (Estabilidad para el Modal) ===== */
+.project-item {
+    position: relative;
+    height: 300px;
+    overflow: hidden;
+    cursor: pointer;
+    border-radius: 15px;
+}
+
+.project-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.9), var(--larse-primary)); /* Fondo más oscuro */
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    z-index: 2;
+}
+
+.project-item:hover .project-overlay {
+    opacity: 1;
+    color: #e0e0e0; /* Texto blanco en el overlay al hover */
+}
+
+.project-info {
+    text-align: center;
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+    color: white; /* Texto blanco asegurado */
+    z-index: 3;
+}
+
+.project-item:hover .project-info {
+    transform: translateY(0);
+    color: #ffffff; /* Texto blanco en el overlay al hover */
+}
+
+/* Asegurar que el texto sea visible */
+.project-title,
+.project-description,
+.project-info * {
+    color: #ffffff !important;
+}
+
+/* ===== Z-INDEX MANAGEMENT (CRÍTICO - INTACTO) ===== */
+.navbar { z-index: 1030; }
+.modal { z-index: 1060; }
+.project-overlay { z-index: 2; }
+.project-info { z-index: 3; }
+.carousel-control-prev,
+.carousel-control-next { z-index: 5; }
+
+
+/* ===== UTILITY CLASSES DE COLOR Y ANIMACIÓN ===== */
+.section-divider {
+    position: relative;
+    margin: 5rem 0;
+    text-align: center;
+}
+
+.section-divider:before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--larse-primary), transparent);
+    z-index: 1;
+}
+
+.divider-text {
+    background: white;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 2;
+    display: inline-block;
+    font-weight: 600;
+    color: var(--larse-primary);
+    font-size: 1.5rem;
+}
+
+.bg-larse {
+    background: linear-gradient(135deg, var(--larse-primary), var(--larse-secondary)) !important;
+}
+
+/* Manteniendo el resto de utilidades de color */
+.bg-purple { background: linear-gradient(135deg, #6f42c1, #5a32a3) !important; }
+.bg-orange { background: linear-gradient(135deg, #fd7e14, #e55a00) !important; }
+.bg-cyan { background: linear-gradient(135deg, #17a2b8, #138496) !important; }
+
+/* ANIMATIONS */
+.animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ===== AVATAR STYLES (INTACTOS POR FUNCIONALIDAD DE MODAL) ===== */
+
+.avatar-circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin: 0 auto 1rem;
+    position: relative;
+    overflow: hidden;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+}
+
+.avatar-founder {
+    width: 120px !important;
+    height: 120px !important;
+}
+
+.avatar-circle .bi-person-fill {
+    color: inherit !important;
+}
+
+.avatar-circle.bg-larse .bi-person-fill {
+    color: white !important;
+}
+
+.avatar-circle.bg-primary .bi-person-fill {
+    color: white !important;
+}
+
+.avatar-circle.bg-secondary .bi-person-fill {
+    color: white !important;
+}
+
+.avatar-circle .bi-person-fill {
+    font-size: 2.5rem !important;
+    z-index: 2;
+    position: relative;
+}
+
+.avatar-founder .bi-person-fill {
+    font-size: 3rem !important;
+}
+
+.avatar-circle[style*="background-image"] > span,
+.avatar-circle[style*="background-image"] > i {
+    display: none !important;
+}
+
+.avatar-circle:not([style*="background-image"]) > span,
+.avatar-circle:not([style*="background-image"]) > i {
+    display: flex !important;
+}
+
+.avatar-circle::before {
+    display: none;
+}
+
+.avatar-circle.bg-larse,
+.avatar-circle.bg-primary,
+.avatar-circle.bg-secondary {
+    color: white !important;
+}
+
+#userAvatar.bg-primary .bi-person-fill {
+    color: white !important;
+}
+
+/* ===== RESPONSIVE STYLES ===== */
+@media (max-width: 768px) {
+    .hero-with-background {
+        padding: 4rem 0;
+    }
+
+    .hero-with-background h1 {
+        font-size: 2rem;
+    }
+
+    .hero-with-background .lead {
+        font-size: 1.1rem;
+    }
+
+    .hero-with-background .btn-light {
+        font-size: 1rem;
+        padding: 0.75rem 1.5rem;
+    }
+
+    .hero-section {
+        padding: 3rem 0;
+    }
+
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+
+    .project-item {
+        height: 250px;
+    }
+
+    .project-overlay {
+        padding: 1rem;
+    }
+
+    .project-info * {
+        color: white !important;
+    }
+
+    .avatar-circle .bi-person-fill {
+        font-size: 2rem !important;
+    }
+
+    .avatar-founder .bi-person-fill {
+        font-size: 2.5rem !important;
+    }
+}
+.hover-larse-accent:hover {
+    color: var(--larse-accent) !important;
+}

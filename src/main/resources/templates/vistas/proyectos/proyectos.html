@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+
+<section layout:fragment="content">
+
+    <!-- Hero Section - RESPONSIVE -->
+    <section class="hero-with-background text-center fade-in-up py-3 py-md-5">
+        <div class="container py-3 py-md-5">
+            <h1 class="display-6 display-md-5 fw-bold text-white" style="font-size: clamp(1.8rem, 5vw, 3rem);">
+                Proyectos de Desarrollo
+            </h1>
+        </div>
+    </section>
+
+    <!-- Filters Section - RESPONSIVE -->
+    <section class="py-3 py-md-4 bg-light">
+        <div class="container">
+            <div class="row align-items-center g-3">
+
+                <!-- Buscador - RESPONSIVE -->
+                <div class="col-12 col-md-6">
+                    <div class="input-group shadow-sm">
+                        <span class="input-group-text bg-white border-end-0">
+                            <i class="bi bi-search text-muted"></i>
+                        </span>
+                        <input type="text"
+                               class="form-control border-start-0"
+                               id="searchProjects"
+                               placeholder="Buscar proyectos..."
+                               style="font-size: clamp(0.9rem, 2vw, 1rem);">
+                    </div>
+                </div>
+
+                <!-- Filtros - RESPONSIVE -->
+                <div class="col-12 col-md-6">
+                    <div class="d-flex flex-wrap gap-2 justify-content-md-end">
+                        <button class="btn btn-primary btn-sm filter-btn active"
+                                data-filter="all"
+                                style="font-size: clamp(0.75rem, 2vw, 0.875rem);">
+                            <i class="bi bi-grid me-1"></i>Todos
+                        </button>
+                        <button class="btn btn-outline-primary btn-sm filter-btn"
+                                data-filter="automatización"
+                                style="font-size: clamp(0.75rem, 2vw, 0.875rem);">
+                            <i class="bi bi-lightning me-1"></i>Automatización
+                        </button>
+                        <button class="btn btn-outline-primary btn-sm filter-btn"
+                                data-filter="robótica"
+                                style="font-size: clamp(0.75rem, 2vw, 0.875rem);">
+                            <i class="bi bi-robot me-1"></i>Robótica
+                        </button>
+                        <button class="btn btn-outline-primary btn-sm filter-btn"
+                                data-filter="software"
+                                style="font-size: clamp(0.75rem, 2vw, 0.875rem);">
+                            <i class="bi bi-code-slash me-1"></i>Software
+                        </button>
+                        <button class="btn btn-outline-primary btn-sm filter-btn"
+                                data-filter="sistemas-energeticos"
+                                style="font-size: clamp(0.75rem, 2vw, 0.875rem);">
+                            <i class="bi bi-lightning-charge me-1"></i>Sistemas Energéticos
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Gallery - RESPONSIVE -->
+    <section class="py-4 py-md-5">
+        <div class="container">
+
+            <!-- Mensaje si no hay proyectos -->
+            <div id="noProjectsMessage"
+                 class="text-center text-muted py-5"
+                 th:if="${#lists.isEmpty(proyectos)}">
+                <div class="alert alert-info d-inline-block" role="alert">
+                    <i class="bi bi-info-circle me-2"></i>
+                    <span style="font-size: clamp(0.9rem, 2vw, 1rem);">
+                        No hay proyectos cargados por ahora.
+                    </span>
+                </div>
+            </div>
+
+            <!-- Grilla de proyectos - RESPONSIVE: 1 columna móvil, 2 tablet, 3 desktop -->
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3 g-md-4"
+                 id="projectsGrid"
+                 th:if="${!#lists.isEmpty(proyectos)}">
+
+                <div class="col project-card"
+                     th:each="p : ${proyectos}"
+                     th:with="slug=${#strings.toLowerCase(#strings.replace(p.categoria ?: 'otros',' ','-'))}"
+                     th:attr="data-category=${slug}">
+
+                    <div class="project-item position-relative overflow-hidden rounded-4 shadow-sm h-100 transition-300">
+
+                        <!-- Imagen principal con fallback - RESPONSIVE -->
+                        <div class="position-relative" style="height: clamp(200px, 40vw, 300px); overflow: hidden;">
+                            <img th:src="${p.imagenPrincipal != null ? p.imagenPrincipal : '/images/default-project.png'}"
+                                 class="d-block w-100 h-100 project-image"
+                                 th:alt="${p.titulo != null ? p.titulo : 'Proyecto sin título'}"
+                                 style="object-fit: cover;">
+                        </div>
+
+                        <!-- Overlay - RESPONSIVE -->
+                        <div class="project-overlay p-3 p-md-4">
+                            <div class="project-info">
+
+                                <h6 class="project-title text-white mb-2 fw-bold"
+                                    th:text="${p.titulo ?: 'Sin título'}"
+                                    style="font-size: clamp(1rem, 3vw, 1.25rem);">
+                                </h6>
+
+                                <p class="project-description text-white-50 mb-3"
+                                   th:text="${p.descripcionCorta ?: 'Sin descripción'}"
+                                   style="font-size: clamp(0.85rem, 2vw, 0.95rem);">
+                                </p>
+
+                                <!-- Progreso - RESPONSIVE -->
+                                <div class="project-progress mb-3" th:if="${p.porcentajeAvance != null}">
+                                    <div class="d-flex justify-content-between text-white-50 mb-1">
+                                        <small style="font-size: clamp(0.75rem, 2vw, 0.85rem);">Progreso</small>
+                                        <small th:text="${p.porcentajeAvance + '%'}"
+                                               style="font-size: clamp(0.75rem, 2vw, 0.85rem);">
+                                        </small>
+                                    </div>
+
+                                    <div class="progress" style="height: 8px;">
+                                        <div class="progress-bar bg-success"
+                                             th:style="'width:' + ${p.porcentajeAvance} + '%'">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Botones - RESPONSIVE -->
+                                <div class="project-actions">
+                                    <a class="btn btn-primary rounded-pill px-3 px-md-4 shadow"
+                                       th:href="@{'/proyectos/detalle/' + ${p.id}}"
+                                       style="font-size: clamp(0.8rem, 2vw, 0.9rem);">
+                                        <i class="bi bi-info-circle me-1"></i>Detalles
+                                    </a>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div> <!-- /row -->
+
+        </div>
+    </section>
+
+</section>
+
+<script>
+    // Script de filtrado y búsqueda (mantener el original)
+    document.addEventListener('DOMContentLoaded', function() {
+        const searchInput = document.getElementById('searchProjects');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        let currentFilter = 'all';
+
+        // Función de filtrado
+        function filterProjects() {
+            const searchTerm = searchInput.value.toLowerCase();
+
+            projectCards.forEach(card => {
+                const category = card.getAttribute('data-category');
+                const title = card.querySelector('.project-title').textContent.toLowerCase();
+                const description = card.querySelector('.project-description').textContent.toLowerCase();
+
+                const matchesFilter = currentFilter === 'all' || category === currentFilter;
+                const matchesSearch = title.includes(searchTerm) || description.includes(searchTerm);
+
+                if (matchesFilter && matchesSearch) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Event listeners
+        searchInput.addEventListener('input', filterProjects);
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                filterButtons.forEach(btn => {
+                    btn.classList.remove('btn-primary');
+                    btn.classList.add('btn-outline-primary');
+                });
+
+                this.classList.add('active');
+                this.classList.remove('btn-outline-primary');
+                this.classList.add('btn-primary');
+
+                currentFilter = this.getAttribute('data-filter');
+                filterProjects();
+            });
+        });
+    });
+</script>
+
+</html>

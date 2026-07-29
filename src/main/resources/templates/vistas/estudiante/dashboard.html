@@ -1,0 +1,37 @@
+<!-- vistas/estudiante/dashboard.html -->
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Estudiante | LARSE</title>
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+<div th:replace="fragments/header :: header"></div>
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3>Bienvenido, <span th:text="${usuario.nombres}">Estudiante</span></h3>
+        <form th:action="@{/auth/logout}" method="post">
+            <button type="submit" class="btn btn-outline-danger btn-sm">Salir</button>
+        </form>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h6 class="text-muted">Estado de mi perfil</h6>
+            <span class="badge bg-success" th:if="${estadoPerfil == 'APROBADO'}">Aprobado</span>
+            <span class="badge bg-warning text-dark" th:unless="${estadoPerfil == 'APROBADO'}">Pendiente</span>
+            <p class="mt-2 mb-0" th:unless="${estadoPerfil == 'APROBADO'}">
+                Tu perfil está en revisión. Cuando sea aprobado podrás unirte a proyectos.
+            </p>
+            <div class="mt-2"><a href="/perfil/editar">Completar mi perfil</a></div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+<script src="/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

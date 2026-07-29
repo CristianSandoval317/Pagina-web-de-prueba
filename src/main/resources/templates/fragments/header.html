@@ -1,0 +1,114 @@
+<!-- ============================================
+     HEADER - RESPONSIVE
+     ============================================ -->
+<header th:fragment="header">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-lg sticky-top">
+        <div class="container-fluid px-2 px-md-3 py-1">
+
+            <!-- Logo - Responsive -->
+            <a class="navbar-brand fw-bolder fs-4 d-flex align-items-center gap-1 gap-md-2" th:href="@{/}">
+                <img th:src="@{/images/Pagina/fes-aragon-logo.png}"
+                     alt="FES Aragón"
+                     class="rounded border border-2 border-light p-1"
+                     style="height: 80px;">
+
+                <img th:src="@{/images/Pagina/logoL.png}"
+                     alt="LARSE Logo"
+                     class="rounded-circle border border-2 border-light p-1"
+                     style="height: 80px; width: 80px;">
+            </a>
+
+            <!-- Botón hamburguesa -->
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Menú navegación - Responsive -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+
+                    <!-- Inicio -->
+                    <li class="nav-item me-1 me-md-2 mb-2 mb-lg-0">
+                        <a class="btn btn-primary rounded-pill px-2 px-md-3 py-2 d-flex align-items-center w-100 w-lg-auto"
+                           th:href="@{/}" data-page="inicio"
+                           style="font-size: clamp(0.85rem, 2vw, 1rem);">
+                            <i class="bi bi-house-door-fill me-1"></i>
+                            <span class="d-none d-md-inline">Inicio</span>
+                        </a>
+                    </li>
+
+                    <!-- Colaboradores Dropdown -->
+                    <li class="nav-item dropdown dropdown-hover me-1 me-md-2 mb-2 mb-lg-0">
+                        <a class="btn btn-primary rounded-pill px-2 px-md-3 py-2 d-flex align-items-center w-100 w-lg-auto"
+                           href="#" id="navbarDropdownColaboradores"
+                           role="button" data-bs-toggle="dropdown" aria-expanded="false" data-page="fundadores"
+                           style="font-size: clamp(0.85rem, 2vw, 1rem);">
+                            <i class="bi bi-people-fill me-1"></i>
+                            <span class="d-none d-md-inline">Colaboradores</span>
+                            <i class="bi bi-chevron-down ms-1 d-md-none"></i>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="navbarDropdownColaboradores">
+                            <li>
+                                <a class="dropdown-item" th:href="@{/colaboradores/profesores}">
+                                    <i class="bi bi-mortarboard-fill me-1"></i> Académicos
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" th:href="@{/colaboradores/fundadores}">
+                                    <i class="bi bi-star-fill me-1"></i> Fundadores
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" th:href="@{/colaboradores/estudiantes}">
+                                    <i class="bi bi-person-badge-fill me-1"></i> Estudiantes
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item" th:href="@{/auth/login}">
+                                    <i class="bi bi-person-circle me-1"></i> Acceso
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <!-- Proyectos -->
+                    <li class="nav-item me-1 me-md-2 mb-2 mb-lg-0">
+                        <a class="btn btn-primary rounded-pill px-2 px-md-3 py-2 d-flex align-items-center w-100 w-lg-auto"
+                           th:href="@{/proyectos}" data-page="proyectos"
+                           style="font-size: clamp(0.85rem, 2vw, 1rem);">
+                            <i class="bi bi-folder-fill me-1"></i>
+                            <span class="d-none d-md-inline">Proyectos</span>
+                        </a>
+                    </li>
+
+                    <!-- Eventos -->
+                    <li class="nav-item me-1 me-md-2 mb-2 mb-lg-0">
+                        <a class="btn btn-primary rounded-pill px-2 px-md-3 py-2 d-flex align-items-center w-100 w-lg-auto"
+                           th:href="@{/eventos}" data-page="eventos"
+                           style="font-size: clamp(0.85rem, 2vw, 1rem);">
+                            <i class="bi bi-calendar-event-fill me-1"></i>
+                            <span class="d-none d-md-inline">Eventos</span>
+                        </a>
+                    </li>
+
+                    <!-- Contacto -->
+                    <li class="nav-item mb-2 mb-lg-0">
+                        <a class="btn btn-primary rounded-pill px-2 px-md-3 py-2 d-flex align-items-center w-100 w-lg-auto"
+                           th:href="@{/contacto}" data-page="contacto"
+                           style="font-size: clamp(0.85rem, 2vw, 1rem);">
+                            <i class="bi bi-envelope-fill me-1"></i>
+                            <span class="d-none d-md-inline">Contacto</span>
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+

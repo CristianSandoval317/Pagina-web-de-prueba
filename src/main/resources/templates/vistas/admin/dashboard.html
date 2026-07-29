@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>SuperAdmin | LARSE</title>
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+<div th:replace="fragments/header :: header"></div>
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3>Panel del Superadministrador</h3>
+        <form th:action="@{/auth/logout}" method="post">
+            <button type="submit" class="btn btn-outline-danger btn-sm">Salir</button>
+        </form>
+    </div>
+
+    <!-- Tarjetas de conteo -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h6 class="text-muted">Perfiles pendientes</h6>
+                    <h2 class="mb-0" th:text="${usuariosPendientes}">0</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h6 class="text-muted">Proyectos pendientes</h6>
+                    <h2 class="mb-0" th:text="${proyectosPendientes}">0</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h6 class="text-muted">Usuarios activos</h6>
+                    <h2 class="mb-0" th:text="${usuariosActivos}">0</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Perfiles pendientes de registro -->
+    <h5 class="mb-3">Perfiles pendientes de aprobación</h5>
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <div th:if="${#lists.isEmpty(perfilesPendientes)}" class="text-muted">
+                No hay perfiles pendientes.
+            </div>
+            <ul class="list-group list-group-flush" th:unless="${#lists.isEmpty(perfilesPendientes)}">
+                <li class="list-group-item d-flex justify-content-between align-items-center"
+                    th:each="u : ${perfilesPendientes}">
+                    <div>
+                        <strong th:text="${u.nombres + ' ' + u.apPaterno}">Nombre</strong>
+                        — <span class="text-muted small" th:text="${u.email}">email</span>
+                        — <span class="badge bg-secondary" th:text="${u.tipo}">TIPO</span>
+                        <span class="badge bg-warning text-dark ms-1">Pendiente</span>
+                    </div>
+                    <div class="btn-group">
+                        <form th:action="@{'/admin/usuarios/' + ${u.id} + '/aprobar'}" method="post">
+                            <button class="btn btn-sm btn-success me-1">Aprobar</button>
+                        </form>
+                        <form th:action="@{'/admin/usuarios/' + ${u.id} + '/rechazar'}" method="post">
+                            <button class="btn btn-sm btn-outline-danger">Rechazar</button>
+                        </form>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Proyectos pendientes -->
+    <h5 class="mb-3">Proyectos pendientes de aprobación</h5>
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <div th:if="${#lists.isEmpty(proyectosEnRevision)}" class="text-muted">
+                No hay proyectos pendientes.
+            </div>
+            <ul class="list-group list-group-flush" th:unless="${#lists.isEmpty(proyectosEnRevision)}">
+                <li class="list-group-item d-flex justify-content-between align-items-center"
+                    th:each="p : ${proyectosEnRevision}">
+                    <div>
+                        <strong th:text="${p.titulo}">Título</strong>
+                        — <span class="text-muted small"
+                                th:text="${p.autor != null ? p.autor.nombres + ' ' + p.autor.apPaterno : 'Sin autor'}">Autor</span>
+                        <span class="badge bg-warning text-dark ms-1">Pendiente</span>
+                    </div>
+                    <div class="btn-group">
+                        <form th:action="@{'/admin/proyectos/' + ${p.id} + '/aprobar'}" method="post">
+                            <button class="btn btn-sm btn-success me-1">Aprobar</button>
+                        </form>
+                        <form th:action="@{'/admin/proyectos/' + ${p.id} + '/rechazar'}" method="post">
+                            <button class="btn btn-sm btn-outline-danger">Rechazar</button>
+                        </form>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Cambios de perfil pendientes -->
+    <h5 class="mb-3">Cambios de perfil pendientes de revisión</h5>
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <div th:if="${#lists.isEmpty(cambiosPendientes)}" class="text-muted">
+                No hay cambios de perfil pendientes.
+            </div>
+            <ul class="list-group list-group-flush" th:unless="${#lists.isEmpty(cambiosPendientes)}">
+                <li class="list-group-item d-flex justify-content-between align-items-center"
+                    th:each="c : ${cambiosPendientes}">
+                    <div>
+                        <strong th:text="${c.nombres + ' ' + c.apPaterno}">Nombre</strong>
+                        — <span class="text-muted small" th:text="${c.usuario.email}">email</span>
+                        <span class="badge bg-info text-dark ms-1">Cambio de perfil</span>
+                        <div class="small text-muted"
+                             th:text="'Solicitado: ' + ${#temporals.format(c.fechaSolicitud, 'dd/MM/yyyy HH:mm')}">fecha</div>
+                    </div>
+                    <div class="btn-group">
+                        <form th:action="@{'/admin/perfil/' + ${c.id} + '/aprobar'}" method="post">
+                            <button class="btn btn-sm btn-success me-1">Aprobar</button>
+                        </form>
+                        <form th:action="@{'/admin/perfil/' + ${c.id} + '/rechazar'}" method="post">
+                            <button class="btn btn-sm btn-outline-danger">Rechazar</button>
+                        </form>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+<script src="/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

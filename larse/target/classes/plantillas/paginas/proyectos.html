@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${titulo}">Proyectos</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}" />
+</head>
+<body>
+<div th:replace="fragments/header :: *"></div>
+
+<main>
+    <h2>Proyectos de Investigación</h2>
+    <p>Algunos de nuestros proyectos destacados:</p>
+    <ul>
+        <li>Proyecto 1: Inteligencia Artificial aplicada a la medicina</li>
+        <li>Proyecto 2: Energías renovables y sustentabilidad</li>
+        <li>Proyecto 3: Nanomateriales para la industria</li>
+    </ul>
+</main>
+
+<div th:replace="fragments/footer :: *"></div>
+</body>
+</html>

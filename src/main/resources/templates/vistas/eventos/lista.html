@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+
+<head>
+    <title th:fragment="title">Eventos</title>
+</head>
+
+<body>
+
+<div layout:fragment="content">
+
+    <!-- Modal para detalles del evento con carrusel -->
+    <div class="modal fade" id="eventoModal" tabindex="-1" aria-labelledby="eventoModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-larse text-white">
+                    <h5 class="modal-title" id="eventoModalLabel">Detalles del Evento</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Carrusel de imágenes -->
+                    <div id="eventoCarousel" class="carousel slide mb-4" data-bs-ride="carousel">
+                        <div class="carousel-inner" id="carouselImages">
+                            <!-- Las imágenes se cargarán dinámicamente aquí -->
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#eventoCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Anterior</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#eventoCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Siguiente</span>
+                        </button>
+                    </div>
+
+                    <!-- Título del evento -->
+                    <h4 class="fw-bold text-larse mb-3" id="eventoTitulo"></h4>
+
+                    <!-- Descripción completa -->
+                    <div class="mb-3">
+                        <h6 class="text-muted">Descripción</h6>
+                        <p id="eventoDescripcion" style="text-align: justify;"></p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-4">Eventos y Actividades</h2>
+
+            <div class="row g-4 justify-content-center">
+
+                <!-- Mensaje si no hay eventos -->
+                <div class="col-12 text-center text-muted" th:if="${#lists.isEmpty(eventos)}">
+                    <p>No hay eventos cargados por ahora.</p>
+                </div>
+
+                <!-- Tarjetas de eventos -->
+                <div class="col-md-4" th:each="evento : ${eventos}" th:if="${!#lists.isEmpty(eventos)}">
+                    <div class="card h-100 shadow-lg border-0 rounded-4">
+
+                        <!-- Imagen principal -->
+                        <img class="card-img-top rounded-top-4"
+                             th:src="${evento.imagenPrincipal != null ? evento.imagenPrincipal : 'https://placehold.co/600x400/cccccc/ffffff?text=Sin+Imagen'}"
+                             alt="Imagen principal"
+                             style="height: 250px; width: 100%; object-fit: cover;">
+
+                        <div class="card-body d-flex flex-column">
+
+                            <h5 class="fw-bold" th:text="${evento.titulo}">Título del evento</h5>
+
+                            <p class="text-muted" th:text="${evento.descripcionCorta}">Descripción corta</p>
+
+                            <!-- Botón Ver Detalles -->
+                            <button class="btn btn-primary rounded-pill px-4 fw-bold mt-auto ver-detalles-btn"
+                                    th:attr="data-evento-id=${evento.id}"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#eventoModal">
+                                Ver Más <i class="bi bi-arrow-right-circle ms-1"></i>
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Script para cargar los detalles del evento en el modal -->
+    <script th:inline="javascript">
+        document.addEventListener('DOMContentLoaded', function() {
+            const verDetallesBtns = document.querySelectorAll('.ver-detalles-btn');
+
+            verDetallesBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const eventoId = this.getAttribute('data-evento-id');
+
+                    console.log('Cargando evento ID:', eventoId);
+
+                    // Fetch para obtener los detalles del evento
+                    fetch(`/api/eventos/${eventoId}`)
+                        .then(response => {
+                            if (!response.ok) {
+                                throw new Error('Error al cargar el evento');
+                            }
+                            return response.json();
+                        })
+                        .then(data => {
+                            console.log('Datos recibidos:', data);
+
+                            // Actualizar título
+                            document.getElementById('eventoTitulo').textContent = data.titulo;
+
+                            // Actualizar descripción
+                            document.getElementById('eventoDescripcion').textContent =
+                                data.descripcionCompleta || data.descripcionCorta || 'Sin descripción disponible.';
+
+                            // Cargar imágenes en el carrusel
+                            const carouselImages = document.getElementById('carouselImages');
+                            carouselImages.innerHTML = ''; // Limpiar carrusel
+
+                            if (data.imagenes && data.imagenes.length > 0) {
+                                console.log('Cargando', data.imagenes.length, 'imágenes');
+
+                                data.imagenes.forEach((imagen, index) => {
+                                    const carouselItem = document.createElement('div');
+                                    carouselItem.className = index === 0 ? 'carousel-item active' : 'carousel-item';
+
+                                    carouselItem.innerHTML = `
+                                        <img src="${imagen}"
+                                             class="d-block w-100"
+                                             alt="Imagen ${index + 1}"
+                                             style="height: 400px; object-fit: cover; border-radius: 0.5rem;">
+                                    `;
+
+                                    carouselImages.appendChild(carouselItem);
+                                });
+                            } else {
+                                console.log('No hay imágenes, usando placeholder');
+
+                                const carouselItem = document.createElement('div');
+                                carouselItem.className = 'carousel-item active';
+                                carouselItem.innerHTML = `
+                                    <img src="${data.imagenPrincipal || 'https://placehold.co/800x400/cccccc/ffffff?text=Sin+Imagen'}"
+                                         class="d-block w-100"
+                                         alt="Imagen principal"
+                                         style="height: 400px; object-fit: cover; border-radius: 0.5rem;">
+                                `;
+                                carouselImages.appendChild(carouselItem);
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error al cargar detalles del evento:', error);
+                            document.getElementById('eventoDescripcion').textContent =
+                                'Error al cargar la información del evento.';
+                        });
+                });
+            });
+        });
+    </script>
+
+</div>
+
+</body>
+</html>

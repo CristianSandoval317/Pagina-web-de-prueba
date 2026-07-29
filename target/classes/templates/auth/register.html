@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Crear cuenta | LARSE</title>
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+<div th:replace="fragments/header :: header"></div>
+
+<div class="container py-5" style="max-width:560px;">
+    <h3 class="text-center mb-4">Crear cuenta</h3>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-4">
+
+            <!-- Mensaje de error -->
+            <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+            <form method="post" th:action="@{/auth/register}">
+                <div class="row g-3">
+
+                    <div class="col-md-12">
+                        <label class="form-label">Nombres <span class="text-danger">*</span></label>
+                        <input type="text"
+                               class="form-control"
+                               name="nombres"
+                               placeholder="Ej. Juan Roberto"
+                               required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Apellido paterno <span class="text-danger">*</span></label>
+                        <input type="text"
+                               class="form-control"
+                               name="apPaterno"
+                               placeholder="Ej. García"
+                               required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Apellido materno</label>
+                        <input type="text"
+                               class="form-control"
+                               name="apMaterno"
+                               placeholder="Ej. López">
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="form-label">Correo electrónico <span class="text-danger">*</span></label>
+                        <input type="email"
+                               class="form-control"
+                               name="email"
+                               placeholder="correo@ejemplo.com"
+                               required>
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="form-label">LinkedIn <span class="text-danger">*</span></label>
+                        <input type="url"
+                               class="form-control"
+                               name="linkedin"
+                               placeholder="https://linkedin.com/in/tu-perfil"
+                               required>
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="form-label">Teléfono</label>
+                        <input type="tel"
+                               class="form-control"
+                               name="telefono"
+                               placeholder="Ej. 555-1234">
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="form-label">Contraseña <span class="text-danger">*</span></label>
+                        <input type="password"
+                               class="form-control"
+                               name="contrasena"
+                               placeholder="Mínimo 8 caracteres"
+                               minlength="8"
+                               required>
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="form-label">Tipo de usuario <span class="text-danger">*</span></label>
+                        <select class="form-select" name="tipo" required>
+                            <option value="" disabled selected>Selecciona tu rol</option>
+                            <option value="INVESTIGADOR">Investigador</option>
+                            <option value="ESTUDIANTE">Estudiante</option>
+                        </select>
+                        <div class="form-text text-muted">
+                            <i class="bi bi-info-circle me-1"></i>
+                            Tu cuenta quedará <strong>pendiente</strong> hasta que el administrador la apruebe.
+                        </div>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn btn-success w-100 mt-4">Crear cuenta</button>
+            </form>
+
+            <div class="text-center mt-3">
+                <a href="/auth/login">¿Ya tienes cuenta? Inicia sesión</a>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+<script src="/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
